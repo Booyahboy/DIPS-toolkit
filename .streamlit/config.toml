@@ -1,12 +1,14 @@
-[theme]
-base = "light"
+[theme.light]
 primaryColor = "#0f2a4a"
 backgroundColor = "#f6f8fb"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#0f2a4a"
 
-[server]
-enableXsrfProtection = true
+[theme.dark]
+primaryColor = "#1f8f88"
+backgroundColor = "#0b1626"
+secondaryBackgroundColor = "#12233a"
+textColor = "#e8eef6"
 
 [browser]
 gatherUsageStats = false
