@@ -1,7 +1,10 @@
 import streamlit as st
 
-st.set_page_config(page_title="DIPS Toolkit", page_icon="🛡️", layout="centered", initial_sidebar_state="collapsed")
 import ui
+
+mode = ui.detect()  # must run before set_page_config so the layout can follow the device
+st.set_page_config(page_title="DIPS Toolkit", page_icon="🛡️", layout="wide" if mode == "desktop" else "centered",
+                   initial_sidebar_state="expanded" if mode == "desktop" else "collapsed")
 ui.inject()
 
 st.navigation([
