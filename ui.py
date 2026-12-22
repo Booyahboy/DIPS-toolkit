@@ -17,8 +17,30 @@ h1{font-weight:800!important;line-height:1.1!important}
 </style>"""
 
 
+def detect():
+    """Pick the layout once per visit: phone/tablet user agents get the narrow layout. ?view=desktop or ?view=phone overrides."""
+    ss = st.session_state
+    if "mode" not in ss:
+        v = st.query_params.get("view", "")
+        ua = st.context.headers.get("User-Agent", "").lower()
+        mobile = any(k in ua for k in ("iphone", "android", "mobile", "ipad"))
+        ss.mode = v if v in ("desktop", "phone") else ("phone" if mobile else "desktop")
+    return ss.mode
+
+
+def desktop():
+    return st.session_state.get("mode") == "desktop"
+
+
+def cols(spec):
+    """Real columns on desktop. On phone, stacked containers in the same order."""
+    if desktop():
+        return st.columns(spec)
+    return [st.container() for _ in range(len(spec) if isinstance(spec, list) else spec)]
+
+
 def inject():
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS.replace("40rem", "72rem") if desktop() else CSS, unsafe_allow_html=True)
 
 
 def feedback():
@@ -35,3 +57,4 @@ def feedback():
             store.record("feedback", {"helpful": bool(yes), "comment": c.strip()})
             st.session_state.fb_done = True
             st.rerun()
+
