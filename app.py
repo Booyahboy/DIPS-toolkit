@@ -1,5 +1,5 @@
-"""DIPS Toolkit: Digital Identity & Privacy Shield. Single-file Streamlit app.
-Run:  streamlit run app.py     Deploy: Streamlit Community Cloud, main file app.py"""
+# DIPS Toolkit: Digital Identity & Privacy Shield. Single-file Streamlit app.
+# Run:  streamlit run app.py     Deploy: Streamlit Community Cloud, main file app.py
 import json, math, random, re, secrets, string, urllib.request
 import streamlit as st
 
@@ -9,7 +9,7 @@ html,body,[class*="css"],.stMarkdown{font-family:'Source Sans 3',system-ui,sans-
 h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif!important;letter-spacing:-.01em}
 h1{font-weight:800!important;line-height:1.1!important}
 #MainMenu,footer,[data-testid="stToolbar"]{visibility:hidden}
-.block-container{max-width:40rem;padding:2rem 1.25rem 4rem}
+.block-container{max-width:40rem;padding:4.5rem 1.25rem 4rem}
 .stButton>button,.stFormSubmitButton>button{min-height:3.25rem;border-radius:12px;font-weight:600;font-size:1rem;width:100%}
 .st-key-hack button{background:#b3261e;color:#fff;border:0}.st-key-hack button:hover{background:#8f1d17;color:#fff}
 .call{display:block;text-align:center;background:#b3261e;color:#fff!important;padding:.9rem;border-radius:12px;font-weight:600;text-decoration:none;margin:.5rem 0 1rem}
@@ -65,7 +65,7 @@ st.set_page_config(page_title="DIPS Toolkit", page_icon="🛡️", layout="wide"
                    initial_sidebar_state="expanded" if mode == "desktop" else "collapsed")
 inject()
 
-"""All content and logic. Runs server-side, so scam answers and score weights are never sent to the browser."""
+# All content and logic. Runs server-side, so scam answers and score weights are never sent to the browser.
 
 # id, question (Yes = safe habit), weight 1-3, next-step title, tip, guide link
 QUESTIONS = [
@@ -244,8 +244,8 @@ def rate(p):
     return {"bits": b, "frac": min(1, b / 80), "name": name, "notes": notes}
 
 
-"""Optional storage in Supabase. Add [supabase] url and key to Streamlit secrets to switch it on.
-Without it, nothing is stored (feedback is only printed to the app log)."""
+# Optional storage in Supabase. Add [supabase] url and key to Streamlit secrets to switch it on.
+# Without it, nothing is stored (feedback is only printed to the app log).
 
 
 def _cfg():
